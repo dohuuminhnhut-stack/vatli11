@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><title>Vật lí 11 – Học mà chơi</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="format-detection" content="telephone=no,date=no,address=no,email=no">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="theme-color" content="#6c4cf5">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css"><style>.hero{padding-bottom:96px}</style></head>
+<body>
+<div class="bar"><span>⚡ Vật lí 11</span><span id="stars"><i class="st"></i> 0</span></div>
+<header class="hero"><div style="font-size:44px">🚀</div><h1>Vật lí 11: học mà chơi</h1><p>Mỗi bài là một phòng thí nghiệm nhỏ. Chọn bài, làm nhiệm vụ, gom sao.</p>
+<svg viewBox="0 0 800 46" preserveAspectRatio="none" aria-hidden="true"><path d="M0 24 Q100 0 200 24 T400 24 T600 24 T800 24 V46 H0Z" fill="var(--bg)"/></svg></header>
+<main id="m"><p><a href="teacher.html">📊 Thống kê dành cho giáo viên</a></p></main>
+<script>
+var CH=[["Dao động",1,["Dao động điều hoà","Mô tả dao động điều hoà","Vận tốc, gia tốc trong dao động điều hoà","Bài tập về dao động điều hoà","Động năng, thế năng, chuyển hoá năng lượng","Dao động tắt dần, cưỡng bức, cộng hưởng","Bài tập về chuyển hoá năng lượng"]],
+["Sóng",8,["Mô tả sóng","Sóng ngang, sóng dọc, truyền năng lượng","Thực hành: đo tần số sóng âm","Sóng điện từ","Giao thoa sóng","Sóng dừng","Bài tập về sóng","Thực hành: đo tốc độ truyền âm"]],
+["Điện trường",16,["Lực tương tác giữa hai điện tích","Khái niệm điện trường","Điện trường đều","Thế năng điện","Điện thế","Tụ điện"]],
+["Dòng điện",22,["Cường độ dòng điện","Điện trở. Định luật Ohm","Nguồn điện","Năng lượng điện và công suất điện","Thực hành: đo suất điện động và điện trở trong của pin"]]];
+var READY={1:10,2:10,3:10,4:10,5:10,6:10,7:10,8:10,9:10,10:10,11:10,12:10,13:10,14:10,15:10,16:10,17:10,18:10,19:10,20:10,21:10,22:10,23:10,24:10,25:10,26:10},m=document.getElementById('m'),tot=0;
+var profile=null;try{profile=JSON.parse(localStorage.getItem('vl11:profile'))}catch(e){}
+CH.forEach(function(c){var sec=document.createElement('section'),h=document.createElement('h2'),g=document.createElement('div');sec.className='sec';g.className='grid';h.textContent='Chương: '+c[0];sec.append(h,g);
+ c[2].forEach(function(t,i){var n=c[1]+i,a=document.createElement('a'),b=document.createElement('span'),x=document.createElement('span'),r=document.createElement('small');
+  a.className='les';b.className='n';b.textContent=n;x.textContent=t;a.append(b,x,r);
+  if(READY[n]){a.href='bai-'+(n<10?'0':'')+n+'.html';var v=0;
+   try{
+    var lesson='bai-'+(n<10?'0':'')+n;
+    var key=profile&&JSON.stringify([profile.s,profile.c,profile.n]);
+    var current=key&&JSON.parse(localStorage.getItem('vl11:results:'+lesson+':'+key));
+    v=current?current.best:Number(localStorage.getItem('vl11:'+lesson))||0;
+   }catch(e){}
+   tot+=v;r.innerHTML='<i class="st"></i> '+v+'/'+READY[n]}
+  else{a.className+=' off';r.textContent='Sắp ra mắt'}g.append(a)});m.append(sec)});
+document.getElementById('stars').innerHTML='<i class="st"></i> '+tot;
+</script></body></html>

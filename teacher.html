@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><title>Thống kê lớp – Vật lí 11</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="format-detection" content="telephone=no,date=no,address=no,email=no">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="theme-color" content="#6c4cf5">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css"></head>
+<body><div class="bar"><a class="back" href="index.html">← Mục lục</a><span>Dành cho giáo viên</span></div>
+<main style="margin-top:20px">
+<section class="sec"><h2>Dán mã học sinh nộp</h2><p>Mỗi dòng một mã (bắt đầu bằng VL11.). Dữ liệu chỉ xử lí trong trình duyệt của thầy cô, không gửi đi đâu.</p>
+<textarea aria-label="Mã học sinh nộp" id="in" rows="6" placeholder="VL11.eyJ2IjozLC..."></textarea><button class="btn" id="go">Phân tích</button><span id="er" role="status"></span></section>
+<section class="sec" id="o" hidden><h2>Từng lượt làm</h2><p>Mã cũ vẫn xem được. Cột lí do chỉ dùng mã từ bản mới, vì bản cũ hiện lời giải trước khi hỏi lí do.</p><div id="st" style="overflow-x:auto"></div><h2>Từng mục theo lớp</h2><p>Mỗi mã lượt làm được tính một lần. Bài làm lại được tính là lượt riêng.</p><div id="it" style="overflow-x:auto"></div></section></main>
+<script src="assets/teacher.js"></script></body></html>
