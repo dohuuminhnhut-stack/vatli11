@@ -396,7 +396,7 @@ function sendCode(sid,code,cb){
     if(!ok){try{fetch(window.SUBMIT_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify({sid:sid,code:code})}).catch(function(){})}catch(e){}}
     cb(ok)}
   window[cbn]=function(r){fin(!!(r&&r.ok))};
-  var u=window.SUBMIT_URL+(window.SUBMIT_URL.indexOf('?')<0?'?':'&')+'sid='+encodeURIComponent(sid)+'&code='+encodeURIComponent(code)+'&callback='+cbn;
+  var u=window.SUBMIT_URL+(window.SUBMIT_URL.indexOf('?')<0?'?':'&')+'lid='+encodeURIComponent(sid)+'&code='+encodeURIComponent(code)+'&callback='+cbn;
   s.src=u;s.async=true;s.onerror=function(){fin(false)};
   var tm=setTimeout(function(){fin(false)},20000);
   document.head.append(s)}

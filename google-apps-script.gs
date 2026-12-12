@@ -14,7 +14,7 @@ var HEADER = ['Thời gian nộp', 'Họ tên', 'Lớp', 'Trường', 'Bài', 'S
 function doGet(e) {
   var p = (e && e.parameter) || {};
   if (!p.code) return ContentService.createTextOutput('Web app nhận bài đang hoạt động.');
-  var res = save_(p.sid || '', p.code);
+  var res = save_(p.lid || p.sid || '', p.code); // 'lid': Google từ chối tham số tên 'sid' (lỗi 400)
   var out = JSON.stringify(res);
   if (p.callback && /^[\w$]+$/.test(p.callback)) {
     return ContentService.createTextOutput(p.callback + '(' + out + ')').setMimeType(ContentService.MimeType.JAVASCRIPT);
