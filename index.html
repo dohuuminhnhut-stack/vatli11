@@ -1,33 +1,10 @@
-<!DOCTYPE html>
-<html lang="vi"><head><meta charset="utf-8"><title>Vật lí 11 – Học mà chơi</title>
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="format-detection" content="telephone=no,date=no,address=no,email=no">
-<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="theme-color" content="#6c4cf5">
-<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css"><style>.hero{padding-bottom:96px}</style></head>
-<body>
-<div class="bar"><span>⚡ Vật lí 11</span><span id="stars"><i class="st"></i> 0</span></div>
-<header class="hero"><div style="font-size:44px">🚀</div><h1>Vật lí 11: học mà chơi</h1><p>Mỗi bài là một phòng thí nghiệm nhỏ. Chọn bài, làm nhiệm vụ, gom sao.</p>
-<svg viewBox="0 0 800 46" preserveAspectRatio="none" aria-hidden="true"><path d="M0 24 Q100 0 200 24 T400 24 T600 24 T800 24 V46 H0Z" fill="var(--bg)"/></svg></header>
-<main id="m"><p><a href="teacher.html">📊 Thống kê dành cho giáo viên</a></p></main>
-<script>
-var CH=[["Dao động",1,["Dao động điều hoà","Mô tả dao động điều hoà","Vận tốc, gia tốc trong dao động điều hoà","Bài tập về dao động điều hoà","Động năng, thế năng, chuyển hoá năng lượng","Dao động tắt dần, cưỡng bức, cộng hưởng","Bài tập về chuyển hoá năng lượng"]],
-["Sóng",8,["Mô tả sóng","Sóng ngang, sóng dọc, truyền năng lượng","Thực hành: đo tần số sóng âm","Sóng điện từ","Giao thoa sóng","Sóng dừng","Bài tập về sóng","Thực hành: đo tốc độ truyền âm"]],
-["Điện trường",16,["Lực tương tác giữa hai điện tích","Khái niệm điện trường","Điện trường đều","Thế năng điện","Điện thế","Tụ điện"]],
-["Dòng điện",22,["Cường độ dòng điện","Điện trở. Định luật Ohm","Nguồn điện","Năng lượng điện và công suất điện","Thực hành: đo suất điện động và điện trở trong của pin"]]];
-var READY={1:10,2:10,3:10,4:10,5:10,6:10,7:10,8:10,9:10,10:10,11:10,12:10,13:10,14:10,15:10,16:10,17:10,18:10,19:10,20:10,21:10,22:10,23:10,24:10,25:10,26:10},m=document.getElementById('m'),tot=0;
-var profile=null;try{profile=JSON.parse(localStorage.getItem('vl11:profile'))}catch(e){}
-CH.forEach(function(c){var sec=document.createElement('section'),h=document.createElement('h2'),g=document.createElement('div');sec.className='sec';g.className='grid';h.textContent='Chương: '+c[0];sec.append(h,g);
- c[2].forEach(function(t,i){var n=c[1]+i,a=document.createElement('a'),b=document.createElement('span'),x=document.createElement('span'),r=document.createElement('small');
-  a.className='les';b.className='n';b.textContent=n;x.textContent=t;a.append(b,x,r);
-  if(READY[n]){a.href='bai-'+(n<10?'0':'')+n+'.html';var v=0;
-   try{
-    var lesson='bai-'+(n<10?'0':'')+n;
-    var key=profile&&JSON.stringify([profile.s,profile.c,profile.n]);
-    var current=key&&JSON.parse(localStorage.getItem('vl11:results:'+lesson+':'+key));
-    v=current?current.best:Number(localStorage.getItem('vl11:'+lesson))||0;
-   }catch(e){}
-   tot+=v;r.innerHTML='<i class="st"></i> '+v+'/'+READY[n]}
-  else{a.className+=' off';r.textContent='Sắp ra mắt'}g.append(a)});m.append(sec)});
-document.getElementById('stars').innerHTML='<i class="st"></i> '+tot;
-</script></body></html>
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="color-scheme" content="light"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="format-detection" content="telephone=no">
+<title>Vật lí 11 · Bài học tương tác</title><link rel="stylesheet" href="assets/style.css?v=20261212a">
+<style>.grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}.lc{display:block;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;min-height:76px}.lc b{color:var(--accentink)}.lc.on{border-color:var(--main)}.lc small{display:block;color:var(--mute)}h2.hk{margin:22px 4px 8px;color:var(--vc)}</style></head>
+<body><div class="wrap"><div class="hero"><div class="kicker">Vật lí 11</div><h1>Bài học tương tác</h1><p>Em đoán, thí nghiệm, tự kiểm tra. Mỗi bài tối đa 10 sao.</p></div>
+<h2 class="hk">Chương 1. Dao động</h2><div class="grid"><a class="lc on" href="bai-01.html"><b>Bài 1</b> Dao động điều hoà<small>Sẵn sàng</small></a><a class="lc on" href="bai-02.html"><b>Bài 2</b> Mô tả dao động điều hoà<small>Sẵn sàng</small></a><a class="lc on" href="bai-03.html"><b>Bài 3</b> Vận tốc, gia tốc trong dao động điều hoà<small>Sẵn sàng</small></a><a class="lc on" href="bai-04.html"><b>Bài 4</b> Bài tập về dao động điều hoà<small>Sẵn sàng</small></a><a class="lc on" href="bai-05.html"><b>Bài 5</b> Động năng, thế năng, sự chuyển hoá năng lượng<small>Sẵn sàng</small></a><a class="lc on" href="bai-06.html"><b>Bài 6</b> Dao động tắt dần, cưỡng bức, cộng hưởng<small>Sẵn sàng</small></a><a class="lc on" href="bai-07.html"><b>Bài 7</b> Bài tập về chuyển hoá năng lượng trong dao động điều hoà<small>Sẵn sàng</small></a></div>
+<h2 class="hk">Chương 2. Sóng</h2><div class="grid"><a class="lc on" href="bai-08.html"><b>Bài 8</b> Mô tả sóng<small>Sẵn sàng</small></a><a class="lc on" href="bai-09.html"><b>Bài 9</b> Sóng ngang, sóng dọc, sự truyền năng lượng của sóng cơ<small>Sẵn sàng</small></a><a class="lc on" href="bai-10.html"><b>Bài 10</b> Thực hành: đo tần số của sóng âm<small>Sẵn sàng</small></a><a class="lc on" href="bai-11.html"><b>Bài 11</b> Sóng điện từ<small>Sẵn sàng</small></a><a class="lc on" href="bai-12.html"><b>Bài 12</b> Giao thoa sóng<small>Sẵn sàng</small></a><a class="lc on" href="bai-13.html"><b>Bài 13</b> Sóng dừng<small>Sẵn sàng</small></a><a class="lc on" href="bai-14.html"><b>Bài 14</b> Bài tập về sóng<small>Sẵn sàng</small></a><a class="lc on" href="bai-15.html"><b>Bài 15</b> Thực hành: đo tốc độ truyền âm<small>Sẵn sàng</small></a></div>
+<h2 class="hk">Chương 3. Điện trường</h2><div class="grid"><a class="lc on" href="bai-16.html"><b>Bài 16</b> Lực tương tác giữa hai điện tích<small>Sẵn sàng</small></a><a class="lc on" href="bai-17.html"><b>Bài 17</b> Khái niệm điện trường<small>Sẵn sàng</small></a><a class="lc on" href="bai-18.html"><b>Bài 18</b> Điện trường đều<small>Sẵn sàng</small></a><a class="lc on" href="bai-19.html"><b>Bài 19</b> Thế năng điện<small>Sẵn sàng</small></a><a class="lc on" href="bai-20.html"><b>Bài 20</b> Điện thế<small>Sẵn sàng</small></a><a class="lc on" href="bai-21.html"><b>Bài 21</b> Tụ điện<small>Sẵn sàng</small></a></div>
+<h2 class="hk">Chương 4. Dòng điện</h2><div class="grid"><a class="lc on" href="bai-22.html"><b>Bài 22</b> Cường độ dòng điện<small>Sẵn sàng</small></a><a class="lc on" href="bai-23.html"><b>Bài 23</b> Điện trở. Định luật Ohm<small>Sẵn sàng</small></a><a class="lc on" href="bai-24.html"><b>Bài 24</b> Nguồn điện<small>Sẵn sàng</small></a><a class="lc on" href="bai-25.html"><b>Bài 25</b> Năng lượng điện và công suất điện<small>Sẵn sàng</small></a><a class="lc on" href="bai-26.html"><b>Bài 26</b> Thực hành: đo suất điện động và điện trở trong của pin<small>Sẵn sàng</small></a></div>
+</div></body></html>
