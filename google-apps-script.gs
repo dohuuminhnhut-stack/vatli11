@@ -3,6 +3,8 @@
  * Cách cài: xem file HUONG_DAN_NOP_BAI.md.
  * Dán toàn bộ file này vào Extensions > Apps Script của Google Sheet, rồi Deploy > New deployment > Web app
  * (Execute as: Me, Who has access: Anyone). Copy URL /exec dán vào assets/config.js.
+ * Mỗi lớp (Vật lí 10, 11, 12…) dùng MỘT Google Sheet riêng, dán cùng file này vào Sheet của lớp đó.
+ * File nhận mọi mã VL10., VL11., VL12.… nên không phải sửa khi có lớp mới.
  */
 var SHEET_NAME = 'KetQua';
 var HEADER = ['Thời gian nộp', 'Họ tên', 'Lớp', 'Trường', 'Bài', 'Số sao', 'Điểm (thang 10)',
@@ -30,10 +32,10 @@ function doPost(e) {
 
 function save_(sid, code) {
   code = String(code || '').trim();
-  if (!/^VL1[0-2]\./.test(code) || code.length > 20000) return { ok: false, err: 'bad code' };
+  if (!/^VL\d{2}\./.test(code) || code.length > 20000) return { ok: false, err: 'bad code' };
   var o;
   try {
-    o = JSON.parse(Utilities.newBlob(Utilities.base64Decode(code.replace(/^VL1[0-2]\./, ''))).getDataAsString('UTF-8'));
+    o = JSON.parse(Utilities.newBlob(Utilities.base64Decode(code.replace(/^VL\d{2}\./, ''))).getDataAsString('UTF-8'));
   } catch (err) { return { ok: false, err: 'decode' }; }
 
   var lock = LockService.getScriptLock();
@@ -67,7 +69,12 @@ function save_(sid, code) {
 
 function sheet_() {
   var ss = SpreadsheetApp.getActiveSpreadsheet();
-  var sh = ss.getSheetByName(SHEET_NAME) || ss.insertSheet(SHEET_NAME, 0);
+  var sh = ss.getSheetByName(SHEET_NAME);
+  // Sheet cũ đã có trang KetQua với cột khác: ghi sang trang mới để không lẫn cột
+  if (sh && sh.getLastRow() > 0 && sh.getRange(1, 1, 1, HEADER.length).getValues()[0].join("|") !== HEADER.join("|")) {
+    sh = ss.getSheetByName(SHEET_NAME + "2") || ss.insertSheet(SHEET_NAME + "2", 0);
+  }
+  if (!sh) sh = ss.insertSheet(SHEET_NAME, 0);
   if (sh.getLastRow() === 0) {
     sh.appendRow(HEADER);
     sh.getRange(1, 1, 1, HEADER.length).setFontWeight('bold').setBackground('#E0E7FF');

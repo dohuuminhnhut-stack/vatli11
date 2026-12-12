@@ -1,11 +1,15 @@
 # Cài đặt để bài nộp của học sinh tự về Google Sheet
 
-> **Đã cài cho Vật lí 10 rồi?** Không cần làm lại từ đầu. Bộ Vật lí 11 gửi về **cùng Google Sheet** đó. Chỉ cần: mở Apps Script của Sheet cũ, xoá mã cũ, dán toàn bộ file `google-apps-script.gs` mới (nhận cả mã VL10 lẫn VL11), bấm Lưu, rồi **Triển khai → Quản lý các bản triển khai → ✏️ Chỉnh sửa → Phiên bản: Phiên bản mới → Triển khai**. Địa chỉ web app giữ nguyên, không phải sửa `assets/config.js`.
+> **Mỗi lớp một Google Sheet riêng.** Vật lí 10, Vật lí 11 (và sau này Vật lí 12) mỗi bộ gửi về Sheet của riêng nó. Cả ba dùng **cùng một file** `google-apps-script.gs` (nhận mọi mã VL10., VL11., VL12.…); chỉ khác địa chỉ web app dán trong `assets/config.js` của từng bộ.
+>
+> **Vật lí 11 đã có Sheet riêng** (địa chỉ web app đã dán sẵn trong `assets/config.js`). Chỉ cần cập nhật mã cho Sheet đó một lần: mở Sheet lớp 11 → **Tiện ích mở rộng → Apps Script** → xoá mã cũ, dán toàn bộ file `google-apps-script.gs` mới, bấm Lưu → **Triển khai → Quản lý các bản triển khai → ✏️ Chỉnh sửa → Phiên bản: Phiên bản mới → Triển khai**. Địa chỉ giữ nguyên. Nếu trang `KetQua` cũ có cột khác, bài mới sẽ ghi vào trang `KetQua2`.
+>
+> **Khi có Vật lí 12:** tạo Sheet mới theo các bước bên dưới, dán cùng file này, lấy địa chỉ web app dán vào `assets/config.js` của bộ lớp 12.
 
 Làm một lần, khoảng 10 phút. Đăng nhập Google bằng tài khoản dohuuminhnhut@gmail.com trước khi bắt đầu.
 
 ## Bước 1. Tạo Google Sheet và dán mã
-1. Vào https://sheets.new để tạo bảng tính mới, đặt tên, ví dụ "Kết quả Vật lí 10–11".
+1. Vào https://sheets.new để tạo bảng tính mới, đặt tên, ví dụ "Kết quả Vật lí 11".
 2. Trên thanh menu chọn **Tiện ích mở rộng (Extensions) > Apps Script**.
 3. Xoá hết mã có sẵn, mở file `google-apps-script.gs` trong thư mục này, sao chép toàn bộ rồi dán vào. Bấm 💾 Lưu.
 4. Ở ô chọn hàm phía trên, chọn `caiDat` rồi bấm **Chạy (Run)**. Google hỏi quyền: chọn tài khoản của thầy/cô > **Nâng cao (Advanced)** > **Đi tới … (không an toàn)** > **Cho phép**. (Cảnh báo này xuất hiện với mọi script tự viết; script chỉ ghi vào chính bảng tính này.) Quay lại Sheet sẽ thấy trang tính **KetQua** có dòng tiêu đề.
