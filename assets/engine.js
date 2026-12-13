@@ -61,10 +61,13 @@ function mcBlock(box,q,o){
   box.append(conf);
   var fb=el('div');box.append(fb);
   var hintBtn=null;
+  // o.lost: lần trước đã sai câu này rồi tải lại trang -> làm lại để hiểu, nhưng không còn sao
+  if(o.lost){rec.ok1=false;rec.flags.push('tải lại trang sau khi sai');
+    fb.append(el('div','fb hint','Lần trước em đã chọn sai câu này nên câu này không còn sao. Em vẫn làm lại để hiểu bài.'))}
   function pick(i){
     if(locked||done)return;
     if(rec.tFirst==null)rec.tFirst=(now()-rec.t0)/1000;
-    if(rec.attempts.length===0&&!o.noConf){
+    if(rec.attempts.length===0&&!o.noConf&&!o.lost){
       sel=i;Object.keys(btns).forEach(function(k){btns[k].classList.toggle('sel',+k===i)});
       conf.classList.remove('glock');return}
     submit(i)}
@@ -75,7 +78,8 @@ function mcBlock(box,q,o){
     var iv=setInterval(function(){n--;if(n<=0){clearInterval(iv);locked=false;note.remove();Object.keys(btns).forEach(function(k){btns[k].classList.remove('cool')})}else note.textContent='Đọc gợi ý đã, mở lại sau '+n+' giây…'},1000)}
   function submit(i){
     rec.attempts.push(i);
-    var ok=i===q.c,first=rec.attempts.length===1;
+    var ok=i===q.c,first=rec.attempts.length===1&&!o.lost;
+    if(first&&!ok&&o.onLost)o.onLost();
     if(first){rec.ok1=ok;conf.classList.add('glock');
       if(rec.conf==='high'&&!ok)rec.flags.push('tự tin nhưng sai');
       if(rec.tFirst<MINTH&&!o.isReason)rec.flags.push('trả lời quá nhanh')}
@@ -89,7 +93,7 @@ function mcBlock(box,q,o){
       if(q.r&&!o.isReason){
         fb.append(el('div','fb good','<b>Đúng rồi.</b> Giờ trả lời thêm: vì sao?'));
         var sub=el('div','rsn');box.append(sub);
-        mcBlock(sub,q.r,{isReason:true,noConf:true,onDone:function(r){rec.reason=r;if(!r.ok1)rec.flags.push('sai lí do');fin()}});
+        mcBlock(sub,q.r,{isReason:true,noConf:true,onLost:o.onLost,onDone:function(r){rec.reason=r;if(!r.ok1)rec.flags.push('sai lí do');fin()}});
       } else fin();
     } else {
       btns[i].classList.add('bad');btns[i].disabled=true;
@@ -186,17 +190,20 @@ function missionBlock(box,m,o){
   var fb=el('div');box.append(fb);
   function upd(){var n=S.moves-rec.startMoves;mv.textContent='Số lần chỉnh: '+n+' (quá 20 lần thì mất sao)'}
   upd();
-  lab.onMove=function(){if(rec.tFirst==null)rec.tFirst=(now()-rec.t0)/1000;upd()};
-  hb.onclick=function(){rec.hint=true;fb.append(el('div','fb hint','<b>Gợi ý:</b> '+m.h))};
+  if(o.lost){rec.lostPrev=o.lost;fb.append(el('div','fb hint','Lần trước em đã '+(o.lost==='hint'?'dùng gợi ý':'chỉnh quá 20 lần')+' ở nhiệm vụ này nên nhiệm vụ không còn sao. Em vẫn làm để hiểu bài.'))}
+  lab.onMove=function(){if(rec.tFirst==null)rec.tFirst=(now()-rec.t0)/1000;upd();
+    if(S.moves-rec.startMoves>20&&!rec.lostSent&&o.onLost){rec.lostSent=1;o.onLost('moves')}};
+  hb.onclick=function(){rec.hint=true;if(o.onLost&&!rec.lostSent){rec.lostSent=1;o.onLost('hint')}fb.append(el('div','fb hint','<b>Gợi ý:</b> '+m.h))};
   cb.onclick=function(){
     if(m.ok(lab.st)){
       rec.tTotal=(now()-rec.t0)/1000;rec.moves=S.moves-rec.startMoves;
       if(rec.tFirst==null)rec.tFirst=rec.tTotal;
       if(rec.moves>20)rec.flags.push('chỉnh mò');
-      rec.star=!rec.hint&&rec.moves<=20;
+      rec.star=!rec.hint&&rec.moves<=20&&!rec.lostPrev;
       cb.disabled=hb.disabled=true;lab.onMove=null;
       fb.innerHTML='';
-      fb.append(el('div','fb good','<b>Đúng rồi.</b> '+m.d+(rec.star?'':'<br><small>Câu này không có sao vì '+(rec.hint?'em đã dùng gợi ý':'em chỉnh quá 20 lần')+'.</small>')));
+      var why=rec.hint?'em đã dùng gợi ý':rec.moves>20?'em chỉnh quá 20 lần':'lần trước em đã '+(rec.lostPrev==='hint'?'dùng gợi ý':'chỉnh quá 20 lần');
+      fb.append(el('div','fb good','<b>Đúng rồi.</b> '+m.d+(rec.star?'':'<br><small>Câu này không có sao vì '+why+'.</small>')));
       fb.append(el('div','keep','<b>Ghi nhớ:</b> '+m.k));
       o.onDone(rec)}
     else{rec.wrong++;fb.innerHTML='';fb.append(el('div','fb bad','Chưa khớp đề. Đọc lại yêu cầu rồi chỉnh tiếp (đồ thị và các ô số liệu ở trên sẽ giúp em kiểm tra).'))}};
@@ -247,13 +254,68 @@ function build(){
   items.forEach(function(it){S.R[it.id]={id:it.id,pending:true}});
   renderProgress(prog);
   S.prog=prog;S.cont=cont;
+  // bài đang làm dở (lưu trên máy)
+  var G=progLoad(),nd=G?Object.keys(G.R).length:0,has=G&&(nd>0||Object.keys(G.lost).length>0);
+  if(has){
+    var gst=Object.keys(G.R).filter(function(k){return G.R[k].star}).length;
+    var box=el('div','resume');
+    box.innerHTML='<p class="fb hint"><b>'+(nd>=items.length?'Em đã làm xong bài này':'Em đang làm dở bài này')+'</b> ('+esc(G.name)+'): xong '+nd+'/'+items.length+' mục, được '+gst+' sao.</p>';
+    var bc=el('button',null,nd>=items.length?'Xem lại kết quả':'Làm tiếp');bc.type='button';bc.id='go';
+    var bn=el('button','ghost','Làm lại từ đầu');bn.type='button';
+    bn.onclick=function(){if(!confirm('Làm lại từ đầu? Kết quả đang lưu của bài này sẽ bị xoá.'))return;progClear();location.reload()};
+    var oldGo=$('#go');oldGo.replaceWith(box);box.append(bc,document.createTextNode(' '),bn,$('#pe'));
+  }
   $('#go').onclick=function(){
     var n=$('#pn').value.trim(),c=$('#pc').value.trim(),s=$('#ps').value.trim();
     if(!n||!c||!s){$('#pe').textContent='Điền đủ họ tên, lớp, trường nhé.';return}
     S.profile={name:n,cls:c,school:s};store(PKEY,JSON.stringify(S.profile));
     prof.innerHTML='<div class="row"><b>'+esc(n)+'</b><span class="pill">Lớp '+esc(c)+'</span><span class="pill">'+esc(s)+'</span></div>';
-    S.startedAt=Date.now();unlock(0)};
+    if(has&&G.name===n){resume(G);return}
+    if(has){progClear();toast('Tên khác với bài đang lưu nên em bắt đầu bài mới.')}
+    S.startedAt=Date.now();progSave();unlock(0)};
 }
+
+/* ---- lưu tiến độ trên máy: tải lại trang không mất sao ---- */
+var PFX=PKEY.split(':')[0]+':',GKEY=PFX+'prog:'+L.id,SKEY=PFX+'scores';
+function progLoad(){
+  var g=null;try{g=JSON.parse(store(GKEY)||'null')}catch(e){}
+  if(!g||g.v!==1||g.n!==items.length||!g.R)return null;
+  Object.keys(g.R).forEach(function(k){if(!items.some(function(it){return it.id===k}))delete g.R[k]});
+  g.lost=g.lost||{};return g}
+function progClear(){try{localStorage.removeItem(GKEY)}catch(e){}}
+function progSave(){
+  if(!S.profile)return;
+  var R={};items.forEach(function(it){var r=S.R[it.id];if(r&&!r.pending)R[it.id]=r});
+  var g={v:1,n:items.length,name:S.profile.name,startedAt:S.startedAt,moves:S.moves,R:R,lost:S.lost||{},lq:S.lostQ||{},at:Date.now()};
+  try{store(GKEY,JSON.stringify(g))}catch(e){}
+  // điểm tóm tắt cho trang mục lục
+  var sc={};try{sc=JSON.parse(store(SKEY)||'{}')||{}}catch(e){}
+  var st=0,nd=0;Object.keys(R).forEach(function(k){nd++;if(R[k].star)st++});
+  var old=sc[L.id]||{};
+  sc[L.id]={stars:st,done:nd,n:items.length,total:L.total,best:Math.max(old.best||0,nd===items.length?st:0),at:Date.now()};
+  store(SKEY,JSON.stringify(sc))}
+function markLost(it,why){S.lost=S.lost||{};S.lostQ=S.lostQ||{};
+  if(!S.lost[it.id]){S.lost[it.id]=why||1;if(it.kind==='q')S.lostQ[it.id]=it.q;progSave()}}
+function resume(g){
+  S.startedAt=g.startedAt||Date.now();S.moves=g.moves||0;S.lost=g.lost||{};S.lostQ=g.lq||{};
+  var next=-1;
+  items.forEach(function(it){var r=g.R[it.id];
+    if(r){if(r.qsnap)it.q=r.qsnap;S.R[it.id]=r;showDone(it,r)}
+    else if(next<0)next=it.n});
+  renderProgress(S.prog);
+  if(next>=0)unlock(next);else finish();
+}
+function showDone(it,r){
+  if(it.secEl)it.secEl.classList.remove('glock');
+  if(it.extra)it.extra.classList.remove('glock');
+  if(it.labwrap)it.labwrap.classList.remove('glock');
+  it.card.classList.remove('glock');
+  it.head.querySelector('svg').outerHTML=star(!!r.star,'st');
+  var h='<p class="cool-note">Em đã làm mục này '+(r.star?'và được sao.':'nhưng không có sao.')+'</p>';
+  if(it.kind==='q'){var q=it.q;h+='<div class="qtext">'+q.t+'</div><div class="fb good"><b>Đáp án:</b> '+q.o[q.c]+(q.r?'. <b>Vì:</b> '+q.r.o[q.r.c]:'')+'<br><b>Giải thích:</b> '+q.e+'</div>'}
+  else if(it.kind==='ms'){h+='<div class="goal">'+it.m.t+'</div><div class="fb good">'+it.m.d+'</div><div class="keep"><b>Ghi nhớ:</b> '+it.m.k+'</div>'}
+  else{h+='<div class="qtext">'+it.tf.t+'</div>'+it.tf.s.map(function(s,i){var ok=r.answers&&r.answers[i]===s.v;return '<div class="fb '+(ok?'good':'bad')+'">'+(i+1)+'. '+s.t+' → <b>'+(s.v?'Đúng':'Sai')+'</b></div>'}).join('')}
+  it.body.innerHTML=h}
 function renderProgress(prog){
   prog.innerHTML='';var stars=0,done=0;
   items.forEach(function(it){var r=S.R[it.id];var cls='pc';var on=false;
@@ -267,16 +329,20 @@ function unlock(n){
   if(it.extra)it.extra.classList.remove('glock');
   if(it.labwrap)it.labwrap.classList.remove('glock');
   it.card.classList.remove('glock');
+  var lost=S.lost&&S.lost[it.id],onLost=function(why){markLost(it,why)};
   if(it.kind==='q'){
-    it.rec=mcBlock(it.body,it.q,{onDone:function(rec){
+    if(lost&&S.lostQ&&S.lostQ[it.id])it.q=S.lostQ[it.id];
+    it.rec=mcBlock(it.body,it.q,{lost:!!lost,onLost:onLost,onDone:function(rec){
       if(it.retest&&!rec.ok1)rec.flags.push('sai khi đổi số');
       complete(it,rec)}})}
   else if(it.kind==='tf'){it.rec=tfBlock(it.body,it.tf,{onDone:function(rec){complete(it,rec)}})}
-  else if(it.kind==='ms'){window.mi=+it.id.slice(1)-1;lab.draw();it.rec=missionBlock(it.body,it.m,{onDone:function(rec){complete(it,rec)}})}
+  else if(it.kind==='ms'){window.mi=+it.id.slice(1)-1;lab.draw();it.rec=missionBlock(it.body,it.m,{lost:lost,onLost:onLost,onDone:function(rec){complete(it,rec)}})}
   scrollTo(it.secEl&&!it.secEl.classList.contains('glock')?it.secEl:it.card);
 }
 function complete(it,rec){
   rec.id=it.id;rec.kind=it.kind;rec.pending=false;S.R[it.id]=rec;
+  if(it.kind==='q')rec.qsnap=it.q; // giữ đúng đề (câu đổi số sinh ngẫu nhiên) để xem lại
+  progSave();
   var on=!!rec.star;it.head.querySelector('svg').outerHTML=star(on,'st'+(on?' pop':''));
   renderProgress(S.prog);
   var nxt=items[it.n+1];
@@ -370,7 +436,7 @@ function revealSummary(sum,lockBox){
   row.append(bc);
   if(navigator.share){var bs=el('button','ghost','Chia sẻ');bs.type='button';bs.onclick=function(){navigator.share({title:'Bài làm '+L.title,text:code}).catch(function(){})};row.append(bs)}
   var bd=el('button','ghost','Tải file');bd.type='button';bd.onclick=function(){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([code],{type:'text/plain'}));a.download='ma-nop-'+L.id+'.txt';a.click()};row.append(bd);
-  var br=el('button','ghost','Làm lại');br.type='button';br.onclick=function(){location.reload()};
+  var br=el('button','ghost','Làm lại từ đầu');br.type='button';br.onclick=function(){if(!confirm('Làm lại từ đầu? Kết quả đang lưu của bài này sẽ bị xoá (điểm cao nhất vẫn giữ).'))return;progClear();location.reload()};
   sub.querySelector('.fallback').append(row);sub.append(br);sum.append(sub);
   scrollTo(sum);
 }
