@@ -1,0 +1,56 @@
+/* ================================================================
+   GIAO DIỆN (theme) — đổi màu, ảnh nền, phông chữ cho CẢ 26 BÀI
+   Chỉ cần sửa file này. Có thể tạo tự động từ một bức ảnh bằng
+   giao-dien/tao-giao-dien.html rồi chép đè file này.
+   ================================================================ */
+:root{
+  /* Nền trang và thẻ */
+  --bg:#F5F3FF;          /* nền trang */
+  --bg2:#EDE9FE;         /* nền ô nhập */
+  --card:#FFFFFF;        /* nền thẻ câu hỏi */
+  --card2:#F3F0FF;       /* nền phụ (phương án, ô số liệu) */
+  --line:#D9D4F5;        /* đường viền */
+
+  /* Chữ */
+  --ink:#111827;         /* chữ chính */
+  --mute:#4B5563;        /* chữ phụ */
+  --title:#1E1B4B;       /* tiêu đề bài */
+
+  /* Màu chính (nút, viền chọn, nhãn) */
+  --main:#4F46E5;        /* nút bấm (chữ trắng trên nền này phải đọc rõ) */
+  --main2:#4338CA;       /* nút khi rê chuột, đường link */
+  --main-deep:#312E81;   /* chữ đậm màu chính */
+  --main-soft:#E0E7FF;   /* nền phương án đang chọn */
+  --main-faint:#EEF0FF;  /* nền nhạt thẻ tiêu đề */
+  --main-shadow:rgba(79,70,229,.10);
+  --main-glow:rgba(79,70,229,.25);
+  --main-grid:rgba(79,70,229,.06);   /* kẻ ô nền thẻ tiêu đề */
+
+  /* Màu nhấn (sao, nút "Tiếp", nhãn tối đa 10 sao) */
+  --accent:#F59E0B;
+  --accent-soft:#FEF3C7;
+  --accent-line:#FCD34D;
+  --accentink:#B45309;
+  --accent-deep:#78350F;
+
+  /* Màu trong hình thí nghiệm */
+  --vc:#0369A1;          /* đại lượng (vận tốc, mũi tên) */
+  --ac:#D97706;          /* đại lượng thứ hai */
+  --paper:#FFFFFF;       /* nền khung đồ thị */
+  --grid:#E0DCF5;        /* lưới đồ thị */
+  --lab-obj:#C7D2FE;     /* vật (xe, khối) */
+  --lab-obj2:#818CF8;
+
+  /* Màu đúng / sai / gợi ý: nên giữ xanh lá - đỏ - vàng để học sinh quen */
+  --ok:#16A34A; --okbg:rgba(22,163,74,.10);
+  --bad:#DC2626; --badbg:rgba(220,38,38,.08);
+  --hint:#92400E; --hintbg:#FEF3C7;
+  --trapred:#7a1f3d; --trapred2:#a02a52; --trapyel:#ffd34d;
+
+  /* Ảnh (để none nếu không dùng). Ảnh đặt trong giao-dien/anh/ */
+  --page-img:none;       /* ví dụ: url("anh/nen.jpg") */
+  --hero-img:none;       /* ảnh trong thẻ tiêu đề bài, ví dụ: url("anh/tieu-de.jpg") */
+
+  /* Phông chữ */
+  --font:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+}
